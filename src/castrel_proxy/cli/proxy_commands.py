@@ -329,7 +329,9 @@ def pair(
     typer.echo(f"  status: {document.get('status')}")
     typer.echo(f"  keys: {key_file}")
     if no_start:
-        typer.echo("Node not started (--no-start). Run 'castrel-proxy proxy start'.")
+        # Stop here without a "start it yourself" hint: the documented Docker install pairs in a
+        # throwaway container and runs the node from the container created next, so the hint only
+        # reads as a status the user has to act on.
         return
     if str(document.get("status")) != "active":
         typer.echo("Node is waiting for approval; start it after approval with 'proxy start'.")
