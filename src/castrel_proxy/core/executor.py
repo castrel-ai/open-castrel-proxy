@@ -8,7 +8,11 @@ import asyncio
 import os
 import shlex
 import signal
+import subprocess
+import sys
 from typing import Dict, List, Optional, Sequence, Tuple
+
+_IS_WINDOWS = sys.platform == "win32"
 
 
 class ExecutionResult:
@@ -119,6 +123,26 @@ class CommandExecutor:
     @staticmethod
     def _terminate(process: asyncio.subprocess.Process) -> bool:
         """Kill the command and the process group it spawned, so children do not survive."""
+        if _IS_WINDOWS:
+            # Windows has no process groups or SIGKILL; taskkill /T kills the shell and every
+            # child it spawned (e.g. the command running under cmd.exe).
+            try:
+                completed = subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", str(process.pid)],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=10,
+                    check=False,
+                )
+                if completed.returncode == 0:
+                    return True
+            except (OSError, subprocess.SubprocessError):
+                pass
+            try:
+                process.kill()
+            except ProcessLookupError:
+                return False
+            return True
         try:
             os.killpg(os.getpgid(process.pid), signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
@@ -161,7 +185,7 @@ class CommandExecutor:
                 stderr=asyncio.subprocess.PIPE,
                 cwd=working_dir,
                 env=os.environ.copy(),
-                start_new_session=True,
+                start_new_session=not _IS_WINDOWS,
             )
 
             # Wait for command to complete (with timeout)
