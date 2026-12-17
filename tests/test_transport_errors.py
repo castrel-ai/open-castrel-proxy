@@ -3,6 +3,7 @@
 import asyncio
 
 import pytest
+
 from castrel_proxy.pairing.keys import NodeKeys
 from castrel_proxy.transport.ws import MAX_INFLIGHT_FRAMES, ProxyNodeRuntime
 

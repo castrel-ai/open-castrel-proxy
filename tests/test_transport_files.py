@@ -4,7 +4,6 @@ import asyncio
 import base64
 from pathlib import Path
 
-import pytest
 from castrel_proxy.pairing.keys import NodeKeys
 from castrel_proxy.security.policy import parse_policy
 from castrel_proxy.transport.ws import ProxyNodeRuntime

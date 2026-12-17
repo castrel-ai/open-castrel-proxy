@@ -3,12 +3,15 @@
 import asyncio
 from pathlib import Path
 
-import pytest
 from castrel_proxy.sandbox.config import SandboxConfig
-from castrel_proxy.sandbox.models import BootstrapResult, ExecResult, SandboxArtifact, SandboxCapability
+from castrel_proxy.sandbox.models import (
+    BootstrapResult,
+    ExecResult,
+    SandboxArtifact,
+    SandboxCapability,
+)
 from castrel_proxy.sandbox.workspace import SessionWorkspace
 from castrel_proxy.security.policy import parse_policy
-from castrel_proxy.transport import handlers
 from castrel_proxy.transport.handlers import sandbox as sandbox_module
 from castrel_proxy.transport.handlers.sandbox import SandboxHandler
 

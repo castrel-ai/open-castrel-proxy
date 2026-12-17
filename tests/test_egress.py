@@ -7,6 +7,7 @@ from typing import Any
 
 import aiohttp
 import pytest
+
 from castrel_proxy.egress import EgressManager
 from castrel_proxy.pairing.keys import NodeKeys
 from castrel_proxy.protocol.streams import decode_stream_data, encode_stream_data
